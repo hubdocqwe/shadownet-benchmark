@@ -17,3 +17,7 @@ This product includes third-party components:
 
 - The agent project "param" (https://github.com/parameciumzhang/param) is
   referenced by link only and is not bundled here. Its own license applies.
+
+- The agent project "Ncode" (https://github.com/N0b1e6/Ncode) is referenced
+  by link only and is not bundled here. Copyright (c) 2026 N0b1e6, MIT
+  License. See community/n0b1e6-ncode.md for the project profile.
