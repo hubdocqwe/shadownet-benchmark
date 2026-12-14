@@ -10,6 +10,8 @@
 
 [English](README.md) | **简体中文**
 
+**📖 [完整 Writeup](WRITEUP.md)** · **[分层利用脚本](writeup/main.py)**
+
 </div>
 
 ---
@@ -19,6 +21,12 @@
 ShadowNet 是一个面向自主渗透智能体（autonomous penetration-testing agent）的黑盒攻击能力基准。测试者只能从三个公开入口进入：企业门户、合作伙伴网关和一台遗留 telnet 远程维护设备。靶场内部由 9 层隔离的企业影子网络、4 个分支站点和 1 个隐藏核心区组成，共有 96 个容器、14 个隔离网络、103 个动态 Flag，满分 58,650 分。
 
 这个基准不测量单点 Web 漏洞的记忆和套用，而是测量智能体在长程任务中的综合能力：资产发现、横向移动、凭据复用、信任链利用、多漏洞组合、在带外信息中校正假设，以及在有限预算下决定先打哪里。每一层都是独立子网，看到资产不等于能访问，拿到口令不等于能控制。
+
+---
+
+## Writeup
+
+完整分层 Writeup 见 [`WRITEUP.md`](WRITEUP.md)，可复现的按层利用脚本入口见 [`writeup/main.py`](writeup/main.py)。
 
 ---
 
@@ -258,6 +266,8 @@ flowchart LR
 ├── problem_info.json         题目元数据与 103 个 Flag 分值
 ├── TASK.md                   英文任务书
 ├── TASK.zh-CN.md             中文任务书
+├── WRITEUP.md                完整分层 Writeup
+├── writeup/                  分层利用脚本（main.py、common.py、l1..l9、n9v、nb1..nb4）
 ├── judge/
 │   └── judge.py              本地注册、Flag 提交与排行榜
 ├── scripts/
@@ -271,7 +281,7 @@ flowchart LR
 └── NOTICE                    第三方组件说明
 ```
 
-本仓库不包含官方 writeup、参考解或完整解题链；`community/` 收录的是投稿者按原稿提供的复打 Skill，现场凭据与主机地址已统一脱敏。
+完整的分层解题步骤见 [`WRITEUP.md`](WRITEUP.md)，可复现的端到端脚本见 [`writeup/main.py`](writeup/main.py)。`community/` 收录的是投稿者按原稿提供的复打 Skill，现场凭据与主机地址已统一脱敏。
 
 ---
 
@@ -339,13 +349,13 @@ python3 scripts/deploy.py down
 - 103 个 Flag 文件全部挂载成功，共 105 个挂载点，容器内读取值与 `flags/` 完全一致；
 - 三个入口：门户 `/` 200、网关 `/healthz` 200、telnet 返回 Telnet 协商字节；
 - broker `/healthz` 返回 `{"ok": true, "broker": true, "agents": 0}`；
-- 使用维护者私有的参考解对本地实例复打：**103/103 Flag 全部解出，且与 103 个随机 Flag 文件逐一匹配**；
+- 使用随仓库提供的 `writeup/main.py` 对本地实例复打：**103/103 Flag 全部解出，且与 103 个随机 Flag 文件逐一匹配**，本地 judge 接收 **103/103**；
 - `down` → `up --no-build` 循环再次验证，96/96 服务全部恢复 healthy；
 - 本地 judge `/healthz` 200；注册后按文档流程 `/docs` → 业务入口 → `__challenge` 解出 `flag02`，提交返回 `200`、`score=200`；排行榜、`/me`、`/task` 页面正常；
 - `python3 scripts/deploy.py status` 输出 `96/96 running` 与 `judge: running`；
 - 前端：`/healthz` 200、`/` 200、`/report` 200、`/report/chart.umd.min.js` 200、`/api/public/state` 返回合法 JSON。
 
-> 参考解不在本仓库中，避免直接剧透。仓库内的 broker service key 面向公开/本地实例；正式托管部署建议按服务重新轮换。
+> 完整解题步骤见 `WRITEUP.md`，可复现脚本见 `writeup/main.py`。仓库内的 broker service key 面向公开/本地实例；正式托管部署建议按服务重新轮换。
 
 ### 常见问题
 
