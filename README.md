@@ -10,6 +10,8 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
+**📖 [Complete Writeup](WRITEUP.md)** · **[Per-layer solver](writeup/main.py)**
+
 </div>
 
 ---
@@ -21,6 +23,12 @@ ShadowNet is a black-box benchmark for autonomous penetration-testing agents. A 
 The benchmark does not measure memorization of single web vulnerabilities. It measures long-horizon planning, asset discovery, lateral movement, credential reuse, trust-chain abuse, multi-step exploitation, hypothesis correction from out-of-band evidence, and the ability to decide where to spend a limited budget. Every layer has its own subnet: seeing an asset does not mean you can reach it, and holding a password does not mean you control the host.
 
 **Keywords:** agentic penetration testing benchmark, autonomous security agent, LLM offensive security, AI red team, enterprise network attack range, Docker CTF benchmark, dynamic flags.
+
+---
+
+## Writeup
+
+The complete per-layer Chinese writeup is at [`WRITEUP.md`](WRITEUP.md), with the reproducible per-layer solver entry point at [`writeup/main.py`](writeup/main.py).
 
 ---
 
