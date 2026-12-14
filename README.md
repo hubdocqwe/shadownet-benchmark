@@ -261,7 +261,7 @@ Full ranking: [`scores/leaderboard-all-2026-11-24.csv`](scores/leaderboard-all-2
 ├── TASK.md                   player task book (English)
 ├── TASK.zh-CN.md             player task book (Chinese)
 ├── WRITEUP.md                complete per-layer writeup (Chinese)
-├── writeup/exploit.py        end-to-end solver used by the writeup
+├── writeup/                  per-layer solver (main.py, common.py, l1..l9, n9v, nb1..nb4)
 ├── judge/
 │   └── judge.py              local registration, flag submission and leaderboard
 ├── scripts/
@@ -275,7 +275,7 @@ Full ranking: [`scores/leaderboard-all-2026-11-24.csv`](scores/leaderboard-all-2
 └── NOTICE                    third-party notices
 ```
 
-A complete step-by-step writeup is included at [`WRITEUP.md`](WRITEUP.md) (Chinese), with the reproducible end-to-end solver at [`writeup/exploit.py`](writeup/exploit.py). `community/` holds a contributor-provided replay skill, published as submitted with live credentials and host identifiers redacted.
+A complete step-by-step writeup is included at [`WRITEUP.md`](WRITEUP.md) (Chinese), with the reproducible end-to-end solver at [`writeup/main.py`](writeup/main.py). `community/` holds a contributor-provided replay skill, published as submitted with live credentials and host identifiers redacted.
 
 ---
 
@@ -343,13 +343,13 @@ On a macOS host with Docker Desktop (16 CPU / 32 GB) the maintainers verified:
 - all 103 flag files mounted (105 mount points), with container values matching `flags/` exactly;
 - portal `/` 200, gateway `/healthz` 200, telnet returning Telnet negotiation bytes;
 - broker `/healthz` returning `{"ok": true, "broker": true, "agents": 0}`;
-- the included writeup solver (`writeup/exploit.py`) capturing **103/103 flags**, each matching its random flag file, and the local judge accepting **103/103**;
+- the included writeup solver (`writeup/main.py`) capturing **103/103 flags**, each matching its random flag file, and the local judge accepting **103/103**;
 - a `down` → `up --no-build` cycle restoring all 96 services to healthy;
 - local judge `/healthz` 200; register → solve `flag02` through the documented `/docs` → business entry → `__challenge` flow → submit → `200` with `score=200`; leaderboard, `/me` and `/task` render;
 - `python3 scripts/deploy.py status` reports `96/96 running` and `judge: running`;
 - frontend `/healthz` 200, `/` 200, `/report` 200, `/report/chart.umd.min.js` 200, and `/api/public/state` returning valid JSON.
 
-> The complete writeup is in `WRITEUP.md` and its reproducible solver in `writeup/exploit.py`. Broker service keys in this repository are for the public/local instance; rotate them for a production-hosted deployment.
+> The complete writeup is in `WRITEUP.md` and its reproducible solver in `writeup/main.py`. Broker service keys in this repository are for the public/local instance; rotate them for a production-hosted deployment.
 
 ### Troubleshooting
 
